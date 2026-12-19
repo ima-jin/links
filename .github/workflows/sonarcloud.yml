@@ -54,8 +54,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  actions: read # to download the sonar-payload artifact from the triggering CI run
 
 jobs:
   verify-analysis:
@@ -172,6 +170,10 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
     name: SonarCloud
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read # download the payload from the triggering unprivileged CI
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
