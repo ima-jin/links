@@ -14,7 +14,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "verify:boot": "node scripts/verify-migration-boot.mjs"
+    "verify:boot": "node scripts/verify-migration-boot.mjs",
+    "check:db-pools": "node scripts/ci-guard-db-pools.mjs",
+    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs"
   },
   "dependencies": {
     "@ima-jin/auth": "^0.8.15",
