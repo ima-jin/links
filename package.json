@@ -16,18 +16,21 @@
     "db:studio": "drizzle-kit studio",
     "verify:boot": "node scripts/verify-migration-boot.mjs",
     "check:db-pools": "node scripts/ci-guard-db-pools.mjs",
-    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs"
+    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs",
+    "test:db-policy": "node --test scripts/__tests__/db-pool-policy.test.mjs",
+    "check:db-client-bundle": "node scripts/check-db-client-bundle.mjs"
   },
   "dependencies": {
-    "@ima-jin/auth": "^0.8.15",
+    "@ima-jin/auth": "^0.9.6",
     "@ima-jin/auth-client": "^0.8.8",
     "@ima-jin/config": "^0.8.15",
-    "@ima-jin/logger": "^0.8.15",
+    "@ima-jin/logger": "^0.9.6",
     "drizzle-orm": "^0.45.1",
     "next": "^15.5.24",
     "postgres": "^3.4.5",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "@ima-jin/db": "^0.9.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

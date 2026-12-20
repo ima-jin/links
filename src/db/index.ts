@@ -1,8 +1,8 @@
-import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { createDb } from '@ima-jin/db/server';
+import type { PostgresJsDatabase } from '@ima-jin/db/client';
 import * as schema from './schema';
 
-type DrizzleDb = ReturnType<typeof drizzle<typeof schema>>;
+type DrizzleDb = PostgresJsDatabase<typeof schema>;
 
 let cachedDb: DrizzleDb | null = null;
 
@@ -20,8 +20,7 @@ function getDb(): DrizzleDb {
     if (!connectionString) {
       throw new Error('DATABASE_URL is not set.');
     }
-    const client = postgres(connectionString, { max: 1 });
-    cachedDb = drizzle(client, { schema });
+    cachedDb = createDb(schema, { url: connectionString, allocation: 1 });
   }
   return cachedDb;
 }
