@@ -215,3 +215,7 @@ LOG_LEVEL=info
   is fetched at boot by `loadAppSigningKey()`; only the 0600 bootstrap keystore (`IMAJIN_APP_KEYSTORE`) is
   persisted. Treat that file like the claim code: never commit, copy, or sync it.
 - `check-env.mjs` and the deploy script print variable *names* only, never values.
+
+## Shared DB pool allocation
+`DB_POOL_MAX` is non-secret, defaults to `1`, and any other allocation fails before a runtime client is opened.
+`NEXT_PUBLIC_VERSION` and `NEXT_PUBLIC_BUILD_HASH` are optional public labels for the package legacy health helpers; this app uses the server-only entry and leaves them unset.

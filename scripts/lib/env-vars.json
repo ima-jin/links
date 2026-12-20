@@ -12,7 +12,7 @@
     "name": "APP_DB_SCHEMA",
     "status": "required",
     "phase": "runtime",
-    "summary": "The one Postgres schema this app owns. Fixed to `links` — the existing prod/dev schema; never change it.",
+    "summary": "The one Postgres schema this app owns. Fixed to `links` \u2014 the existing prod/dev schema; never change it.",
     "dev": "links",
     "prod": "links"
   },
@@ -52,7 +52,7 @@
     "name": "NEXT_PUBLIC_APP_URL",
     "status": "required",
     "phase": "build",
-    "summary": "This app's public URL including the `/links` base path. Public pages are served at `${NEXT_PUBLIC_APP_URL}/{handle}` (shown and linked on the edit and dashboard pages; there is no fallback host, so unset/invalid fails). Baked into the client bundle at build time; rebuild after changing. Its HOST is the `aud` used to verify scoped app tokens — it must match a host in this app's registered tokenAudiences (operator-confirmed at registration).",
+    "summary": "This app's public URL including the `/links` base path. Public pages are served at `${NEXT_PUBLIC_APP_URL}/{handle}` (shown and linked on the edit and dashboard pages; there is no fallback host, so unset/invalid fails). Baked into the client bundle at build time; rebuild after changing. Its HOST is the `aud` used to verify scoped app tokens \u2014 it must match a host in this app's registered tokenAudiences (operator-confirmed at registration).",
     "dev": "https://dev-jin.imajin.ai/links",
     "prod": "https://jin.imajin.ai/links"
   },
@@ -60,7 +60,7 @@
     "name": "IMAJIN_APP_DID",
     "status": "required",
     "phase": "runtime",
-    "summary": "This app's own did:imajin:… from registration (docs/REGISTRATION.md). instrumentation.ts refuses to boot without it. Not a secret.",
+    "summary": "This app's own did:imajin:\u2026 from registration (docs/REGISTRATION.md). instrumentation.ts refuses to boot without it. Not a secret.",
     "dev": "did:imajin:<dev app DID>",
     "prod": "did:imajin:<prod app DID>"
   },
@@ -68,7 +68,7 @@
     "name": "IMAJIN_ENV",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Selects the kernel session cookie name in @ima-jin/config: `dev` → imajin_session_dev, anything else → imajin_session. MUST be `dev` on the dev instance (a production build is NODE_ENV=production, which does not imply dev); leave unset on prod.",
+    "summary": "Selects the kernel session cookie name in @ima-jin/config: `dev` \u2192 imajin_session_dev, anything else \u2192 imajin_session. MUST be `dev` on the dev instance (a production build is NODE_ENV=production, which does not imply dev); leave unset on prod.",
     "dev": "dev",
     "prod": "(unset)"
   },
@@ -111,7 +111,7 @@
     "status": "forbidden",
     "phase": "runtime",
     "secret": true,
-    "summary": "Removed. The app throws at boot if this is set — the signing key comes from loadAppSigningKey(), never from env.",
+    "summary": "Removed. The app throws at boot if this is set \u2014 the signing key comes from loadAppSigningKey(), never from env.",
     "dev": "(never set)",
     "prod": "(never set)"
   },
@@ -167,7 +167,7 @@
     "name": "ENABLE_REQUEST_LOG",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md — stdout only).",
+    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md \u2014 stdout only).",
     "dev": "(unset)",
     "prod": "(unset)"
   },
@@ -266,7 +266,7 @@
     "name": "NEXT_PUBLIC_IMAJIN_APP_ID",
     "status": "template-unused",
     "phase": "build",
-    "summary": "Listed in the app template (registry `app_…` id); no code in this repo reads it. Safe to omit.",
+    "summary": "Listed in the app template (registry `app_\u2026` id); no code in this repo reads it. Safe to omit.",
     "dev": "(optional)",
     "prod": "(optional)"
   },
@@ -307,6 +307,30 @@
     "status": "dependency",
     "phase": "runtime",
     "summary": "Deprecated alias of REGISTRY_SERVICE_URL read by @ima-jin/config. Not used by links; leave unset.",
+    "dev": "(unset)",
+    "prod": "(unset)"
+  },
+  {
+    "name": "DB_POOL_MAX",
+    "status": "optional",
+    "phase": "runtime",
+    "summary": "Published shared DB policy: DB_POOL_MAX defaults to 1; this app rejects any allocation other than 1 before opening a runtime client.",
+    "dev": "1",
+    "prod": "1"
+  },
+  {
+    "name": "NEXT_PUBLIC_VERSION",
+    "status": "dependency",
+    "phase": "build",
+    "summary": "Optional public build label used by the shared package legacy health helpers, not by this app server entry; leave unset.",
+    "dev": "(unset)",
+    "prod": "(unset)"
+  },
+  {
+    "name": "NEXT_PUBLIC_BUILD_HASH",
+    "status": "dependency",
+    "phase": "build",
+    "summary": "Optional public build label used by the shared package legacy health helpers, not by this app server entry; leave unset.",
     "dev": "(unset)",
     "prod": "(unset)"
   }
